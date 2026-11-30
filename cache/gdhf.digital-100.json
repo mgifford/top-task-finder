@@ -1,0 +1,85 @@
+{
+  "requestId": "cache-1796002005277-38414",
+  "selectedUrls": [
+    "https://gdhf.digital/",
+    "https://gdhf.digital/about",
+    "https://gdhf.digital/abstracts2026",
+    "https://gdhf.digital/bangkok",
+    "https://gdhf.digital/gallery",
+    "https://gdhf.digital/getupdates",
+    "https://gdhf.digital/know-before-you-go",
+    "https://gdhf.digital/logistics",
+    "https://gdhf.digital/program-2025",
+    "https://gdhf.digital/programme",
+    "https://gdhf.digital/registration",
+    "https://gdhf.digital/scholarships",
+    "https://gdhf.digital/speakers",
+    "https://gdhf.digital/speakers-2026",
+    "https://gdhf.digital/sponsor-exhibit",
+    "https://gdhf.digital/startup",
+    "https://gdhf.digital/th",
+    "https://gdhf.digital/news/moph-co-host",
+    "https://gdhf.digital/startup/winners",
+    "https://gdhf.digital/logistics.html"
+  ],
+  "requestedCount": 100,
+  "returnedCount": 20,
+  "randomShareCount": 0,
+  "shortfallCount": 80,
+  "priorityCoverage": {
+    "homepage": true,
+    "search": false,
+    "accessibility": false,
+    "topTask": false,
+    "contact": false,
+    "about": true,
+    "help": false,
+    "resources": false
+  },
+  "languageDistribution": {
+    "primary": 20,
+    "additional": 0
+  },
+  "totalDiscoveredPages": 20,
+  "discoverySummary": {
+    "requestId": "cache-1796002005277-38414",
+    "sourcesAttempted": [
+      "sitemap",
+      "homepage-fallback",
+      "crawl"
+    ],
+    "fallbackUsed": true,
+    "fallbackTriggerReasons": [
+      "shortfall-or-priority-gap"
+    ],
+    "cacheHit": false,
+    "cacheCleared": false,
+    "warnings": [
+      "Crawling discovered 20 additional URLs (crawled 10 pages)"
+    ],
+    "sourceCounts": {
+      "raw": {
+        "sitemap": 19,
+        "homepage-fallback": 33,
+        "crawl": 20
+      },
+      "accepted": {
+        "sitemap": 19,
+        "crawl": 1
+      }
+    },
+    "priorityCoverage": {
+      "homepage": true,
+      "search": false,
+      "accessibility": false,
+      "topTask": false,
+      "contact": false,
+      "about": true,
+      "help": false,
+      "resources": false
+    },
+    "scoreDiagnostics": {}
+  },
+  "generatedAt": "2026-11-30T01:26:51.408Z",
+  "generatedBy": "github-action-cache"
+}
