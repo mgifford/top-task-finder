@@ -126,6 +126,7 @@ See [`ACCESSIBILITY.md`](ACCESSIBILITY.md) for the full reference, including kno
 | Workflow | Trigger | Purpose |
 |---|---|---|
 | `jekyll-pages.yml` | Push to `main`, manual | Build and deploy Jekyll site to GitHub Pages |
+| `tests.yml` | Pull requests and pushes to `main`, except Markdown-only changes; manual | Run `npm test` |
 | `cache-refresh.yml` | Nightly cron, manual | Build URL-cache JSON for configured domains |
 | `cache-cleanup.yml` | Weekly cron (Fridays) | Delete cache files older than 7 days |
 
