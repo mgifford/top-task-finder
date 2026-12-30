@@ -313,13 +313,19 @@ Verify:
 3. **WAVE**: Web accessibility evaluation tool
    - https://wave.webaim.org/
 
-4. **pa11y**: Command-line accessibility testing
-   ```bash
-   npm install -g pa11y
-   pa11y https://mgifford.github.io/top-task-finder/
-   ```
-
 #### CI/CD Integration
+
+**Before merging:** the [`site-check.yml`](.github/workflows/site-check.yml) workflow builds
+the site on every pull request and runs the [shared site check](https://github.com/mgifford/tune-my-repos/tree/main/.github/actions/site-check)
+from `tune-my-repos` on the home page, in light and dark mode. It fails on axe failures for
+WCAG 2.2 A and AA rules, JavaScript errors, missing files and broken internal links that the
+live site does not already have.
+
+It runs axe only, on each page as it first loads. It does not test keyboard use, focus,
+screen readers, forced colours or content that appears after an action, so those still
+need a person. A pass does not show WCAG conformance. In particular, it does not test the results shown after a search.
+
+**After deploying:**
 
 Automated axe-core scanning runs on every successful deployment to GitHub Pages
 and on the first day of each month via the
