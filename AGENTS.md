@@ -114,7 +114,7 @@ Key obligations for AI agents making changes:
 5. **Focus indicators** — all focusable elements must have a 2 px solid outline with 2 px offset, visible in both themes. Use `:focus-visible`.
 6. **Touch targets** — minimum 44 × 44 px for all interactive elements (WCAG 2.5.5).
 7. **Theme toggle** — do not alter the theme toggle behaviour without updating the aria-label logic in `assets/js/theme.js`.
-8. **Testing** — after making UI changes, run the automated accessibility checks described in [`ACCESSIBILITY.md § Automated Testing`](ACCESSIBILITY.md#automated-testing) (axe DevTools, Lighthouse, WAVE, pa11y).
+8. **Testing** — after making UI changes, run the automated accessibility checks described in [`ACCESSIBILITY.md § Automated Testing`](ACCESSIBILITY.md#automated-testing) (axe DevTools, Lighthouse, WAVE and the Site check workflow).
 9. **Update `ACCESSIBILITY.md`** — if you add new UI patterns, colour values, or ARIA usage, update [`ACCESSIBILITY.md`](ACCESSIBILITY.md) to document them.
 
 See [`ACCESSIBILITY.md`](ACCESSIBILITY.md) for the full reference, including known limitations and planned improvements.
@@ -127,6 +127,7 @@ See [`ACCESSIBILITY.md`](ACCESSIBILITY.md) for the full reference, including kno
 |---|---|---|
 | `jekyll-pages.yml` | Push to `main`, manual | Build and deploy Jekyll site to GitHub Pages |
 | `tests.yml` | Pull requests and pushes to `main`, except Markdown-only changes; manual | Run `npm test` |
+| `site-check.yml` | Pull requests and pushes to `main`; manual | Build the site and check the home page with axe in light and dark mode |
 | `cache-refresh.yml` | Nightly cron, manual | Build URL-cache JSON for configured domains |
 | `cache-cleanup.yml` | Weekly cron (Fridays) | Delete cache files older than 7 days |
 
