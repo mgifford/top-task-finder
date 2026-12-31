@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-31T15:16:54.788Z",
+  "generatedAt": "2026-12-31T15:19:54.568Z",
   "targets": [
     {
-      "fileName": "mgs.md.gov-100.json",
-      "canonicalHost": "mgs.md.gov",
+      "fileName": "mce.md.gov-100.json",
+      "canonicalHost": "mce.md.gov",
       "requestedCount": 100,
-      "returnedCount": 30,
-      "generatedAt": "2026-12-31T15:16:54.785Z",
+      "returnedCount": 27,
+      "generatedAt": "2026-12-31T15:19:54.566Z",
       "warnings": [
         "No sitemap found at common locations or robots.txt",
         "Crawling found no additional URLs after checking 1 pages"

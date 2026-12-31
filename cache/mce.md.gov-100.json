@@ -1,0 +1,92 @@
+{
+  "requestId": "cache-1798730394113-91840",
+  "selectedUrls": [
+    "https://mce.md.gov/",
+    "https://mce.md.gov/About-MCE/Accessibility-Request",
+    "https://mce.md.gov/Register?returnurl=https%3a%2f%2fmce.md.gov%2f",
+    "https://mce.md.gov/Services.aspx",
+    "https://mce.md.gov/AboutMCE/CompanyReports/tabid/226/Default.aspx",
+    "https://mce.md.gov/Clearance",
+    "https://mce.md.gov/Clearance.aspx",
+    "https://mce.md.gov/environment.aspx",
+    "https://mce.md.gov/FAQs",
+    "https://mce.md.gov/Home.aspx",
+    "https://mce.md.gov/LinkClick.aspx?link=71&amp;tabid=36",
+    "https://mce.md.gov/LinkClick.aspx?link=77&amp;tabid=36",
+    "https://mce.md.gov/LinkClick.aspx?link=98&amp;tabid=74",
+    "https://mce.md.gov/Login?returnurl=%2f",
+    "https://mce.md.gov/MCE-blog.aspx",
+    "https://mce.md.gov/OrderingInfo.aspx",
+    "https://mce.md.gov/Privacy",
+    "https://mce.md.gov/Products.aspx",
+    "https://mce.md.gov/QuickShip.aspx",
+    "https://mce.md.gov/Reentry",
+    "https://mce.md.gov/Terms",
+    "https://mce.md.gov/About-MCE/Employment",
+    "https://mce.md.gov/Ordering-Info/E-Newsletter-Sign-Up",
+    "https://mce.md.gov/ContactUs/tabid/76/Default.aspx",
+    "https://mce.md.gov/PIE/tabid/185/Default.aspx",
+    "https://mce.md.gov/AboutMCE/CareersatMCE/tabid/82/Default.aspx",
+    "https://mce.md.gov/OrderingInfo/DeliveryTimes/tabid/85/Default.aspx"
+  ],
+  "requestedCount": 100,
+  "returnedCount": 27,
+  "randomShareCount": 0,
+  "shortfallCount": 73,
+  "priorityCoverage": {
+    "homepage": true,
+    "search": false,
+    "accessibility": true,
+    "topTask": true,
+    "contact": false,
+    "about": false,
+    "help": false,
+    "resources": false
+  },
+  "languageDistribution": {
+    "primary": 27,
+    "additional": 0
+  },
+  "totalDiscoveredPages": 27,
+  "discoverySummary": {
+    "requestId": "cache-1798730394113-91840",
+    "sourcesAttempted": [
+      "sitemap",
+      "homepage-fallback",
+      "crawl"
+    ],
+    "fallbackUsed": true,
+    "fallbackTriggerReasons": [
+      "shortfall-or-priority-gap"
+    ],
+    "cacheHit": false,
+    "cacheCleared": false,
+    "warnings": [
+      "No sitemap found at common locations or robots.txt",
+      "Crawling found no additional URLs after checking 1 pages"
+    ],
+    "sourceCounts": {
+      "raw": {
+        "sitemap": 0,
+        "homepage-fallback": 55,
+        "crawl": 0
+      },
+      "accepted": {
+        "homepage-fallback": 27
+      }
+    },
+    "priorityCoverage": {
+      "homepage": true,
+      "search": false,
+      "accessibility": true,
+      "topTask": true,
+      "contact": false,
+      "about": false,
+      "help": false,
+      "resources": false
+    },
+    "scoreDiagnostics": {}
+  },
+  "generatedAt": "2026-12-31T15:19:54.566Z",
+  "generatedBy": "github-action-cache"
+}
