@@ -1,14 +1,13 @@
 {
-  "generatedAt": "2026-12-31T15:19:54.568Z",
+  "generatedAt": "2026-12-31T15:22:26.509Z",
   "targets": [
     {
-      "fileName": "mce.md.gov-100.json",
-      "canonicalHost": "mce.md.gov",
+      "fileName": "treasurer.state.md.us-100.json",
+      "canonicalHost": "treasurer.state.md.us",
       "requestedCount": 100,
-      "returnedCount": 27,
-      "generatedAt": "2026-12-31T15:19:54.566Z",
+      "returnedCount": 87,
+      "generatedAt": "2026-12-31T15:22:26.507Z",
       "warnings": [
-        "No sitemap found at common locations or robots.txt",
         "Crawling found no additional URLs after checking 1 pages"
       ]
     }
