@@ -152,6 +152,7 @@ node --test tests/discovery.test.mjs
 - The `GITHUB_TOKEN` used by the Cloudflare Worker is stored as a Wrangler secret; never commit it to source.
 - `config/runtime.json` contains the public Cloudflare Worker URL; this is intentionally public.
 - The browser application makes no authenticated requests; all data sources are public sitemaps and HTML pages.
+- In workflows, never put `${{ inputs.* }}` or other visitor-supplied values inside a `run` script. Pass them through `env` and quote the shell variable.
 
 ---
 
