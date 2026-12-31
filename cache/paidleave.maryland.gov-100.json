@@ -1,0 +1,93 @@
+{
+  "requestId": "cache-1798729946522-63978",
+  "selectedUrls": [
+    "https://paidleave.maryland.gov/",
+    "https://paidleave.maryland.gov/search/",
+    "https://paidleave.maryland.gov/employees/find-your-ein/",
+    "https://paidleave.maryland.gov/register/",
+    "https://paidleave.maryland.gov/employers/submit-quarterly-reports/",
+    "https://paidleave.maryland.gov/about-the-program/",
+    "https://paidleave.maryland.gov/awareness-toolkit/",
+    "https://paidleave.maryland.gov/connect-with-us/",
+    "https://paidleave.maryland.gov/employees/",
+    "https://paidleave.maryland.gov/employers/",
+    "https://paidleave.maryland.gov/events/",
+    "https://paidleave.maryland.gov/about-the-program/law-and-regulations/",
+    "https://paidleave.maryland.gov/employers/leave-management/",
+    "https://paidleave.maryland.gov/employers/make-contributions/",
+    "https://paidleave.maryland.gov/employers/manage-famli-for-clients/",
+    "https://paidleave.maryland.gov/employers/registration-guide/",
+    "https://paidleave.maryland.gov/employers/tpa-registration-guide/",
+    "https://paidleave.maryland.gov/employers/understand-employer-registration/",
+    "https://paidleave.maryland.gov/employers/understand-your-plan/",
+    "https://paidleave.maryland.gov/about-the-program/frequently-asked-questions/claims/",
+    "https://paidleave.maryland.gov/about-the-program/frequently-asked-questions/contributions/",
+    "https://paidleave.maryland.gov/about-the-program/frequently-asked-questions/employer-registration/",
+    "https://paidleave.maryland.gov/about-the-program/frequently-asked-questions/general-information/",
+    "https://paidleave.maryland.gov/about-the-program/frequently-asked-questions/private-plans/",
+    "https://paidleave.maryland.gov/about-the-program/frequently-asked-questions/",
+    "https://paidleave.maryland.gov/employers/contributions/",
+    "https://paidleave.maryland.gov/cdn-cgi/l/email-protection"
+  ],
+  "requestedCount": 100,
+  "returnedCount": 27,
+  "randomShareCount": 0,
+  "shortfallCount": 73,
+  "priorityCoverage": {
+    "homepage": true,
+    "search": true,
+    "accessibility": false,
+    "topTask": true,
+    "contact": false,
+    "about": false,
+    "help": false,
+    "resources": false
+  },
+  "languageDistribution": {
+    "primary": 27,
+    "additional": 0
+  },
+  "totalDiscoveredPages": 27,
+  "discoverySummary": {
+    "requestId": "cache-1798729946522-63978",
+    "sourcesAttempted": [
+      "sitemap",
+      "homepage-fallback",
+      "crawl"
+    ],
+    "fallbackUsed": true,
+    "fallbackTriggerReasons": [
+      "shortfall-or-priority-gap"
+    ],
+    "cacheHit": false,
+    "cacheCleared": false,
+    "warnings": [
+      "Crawling discovered 7 additional URLs (crawled 4 pages)"
+    ],
+    "sourceCounts": {
+      "raw": {
+        "sitemap": 24,
+        "homepage-fallback": 37,
+        "crawl": 7
+      },
+      "accepted": {
+        "sitemap": 24,
+        "homepage-fallback": 1,
+        "crawl": 2
+      }
+    },
+    "priorityCoverage": {
+      "homepage": true,
+      "search": true,
+      "accessibility": false,
+      "topTask": true,
+      "contact": false,
+      "about": false,
+      "help": false,
+      "resources": false
+    },
+    "scoreDiagnostics": {}
+  },
+  "generatedAt": "2026-12-31T15:12:27.174Z",
+  "generatedBy": "github-action-cache"
+}

@@ -1,13 +1,15 @@
 {
-  "generatedAt": "2026-12-18T10:46:18.001Z",
+  "generatedAt": "2026-12-31T15:12:27.176Z",
   "targets": [
     {
-      "fileName": "carlow.ie-100.json",
-      "canonicalHost": "carlow.ie",
+      "fileName": "paidleave.maryland.gov-100.json",
+      "canonicalHost": "paidleave.maryland.gov",
       "requestedCount": 100,
-      "returnedCount": 100,
-      "generatedAt": "2026-12-18T10:46:17.999Z",
-      "warnings": []
+      "returnedCount": 27,
+      "generatedAt": "2026-12-31T15:12:27.174Z",
+      "warnings": [
+        "Crawling discovered 7 additional URLs (crawled 4 pages)"
+      ]
     }
   ]
 }
