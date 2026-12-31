@@ -14,6 +14,10 @@ on:
         type: string
         default: '100'
 
+# The job commits the refreshed cache files, and needs nothing else.
+permissions:
+  contents: write
+
 jobs:
   refresh-cache:
     runs-on: ubuntu-latest
@@ -32,10 +36,15 @@ jobs:
 
       - name: Build cache for manual target
         if: ${{ github.event.inputs.domain_url != '' && github.event.inputs.domain_url != null }}
+        # Visitors supply these values through the Cloudflare Worker. Pass them as
+        # environment variables: a ${{ }} inside `run` would be executed as shell code.
+        env:
+          DOMAIN_URL: ${{ github.event.inputs.domain_url }}
+          REQUESTED_COUNT: ${{ github.event.inputs.requested_count }}
         run: |
           node scripts/build-cache.mjs \
-            --domain-url "${{ github.event.inputs.domain_url }}" \
-            --requested-count "${{ github.event.inputs.requested_count }}" \
+            --domain-url "$DOMAIN_URL" \
+            --requested-count "$REQUESTED_COUNT" \
             --out cache
 
       - name: Commit cache updates

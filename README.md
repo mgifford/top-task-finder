@@ -96,6 +96,7 @@ This section documents how artificial intelligence has been used in this project
 | 2026-04 | Claude Sonnet 4.5 (Anthropic) | Added suite navigation bar linking Top Task Finder, Open Scans, and Alt Text Scan; updated `_layouts/default.html`, `assets/css/app.css`, and `ACCESSIBILITY.md`. Created `DEFINITION_OF_DONE.md` — project definition of done covering URL discovery, accessibility, downstream tool integration, CI/automation, performance, and a CivicActions acceptance checklist. |
 | 2026-12 | Claude Code (Anthropic) | Pinned the accessibility scanner and Ruby setup actions to exact commits in the GitHub Actions workflows |
 | 2026-12 | Claude Code (Anthropic) | Replaced the Pa11y report with an accessibility check on pull requests |
+| 2026-12 | Claude Opus 5.6 (Anthropic) | Hardened how `cache-refresh.yml` and the Cloudflare Worker handle submitted domains, and added tests |
 
 AI coding agents are used to build and maintain this project. The [`AGENTS.md`](AGENTS.md) file provides guidance for these agents and lists the specific instructions they follow. Any AI agent that makes changes to this repository is required to add an entry to the table above describing the model and what it did.
 

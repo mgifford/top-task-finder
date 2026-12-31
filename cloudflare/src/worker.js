@@ -1,6 +1,10 @@
 const MAX_URL_COUNT = 200;
 const MIN_URL_COUNT = 1;
 
+// The URL parser accepts characters such as $ ( ) ` in a hostname, so check the
+// parsed name. International names are already converted to xn-- form by then.
+const HOSTNAME_PATTERN = /^[a-z0-9_-]+(?:\.[a-z0-9_-]+)+$/;
+
 export function buildCorsHeaders(origin, env) {
   const allowedOrigin = env.ALLOWED_ORIGIN || '*';
   const value = allowedOrigin === '*' ? '*' : origin;
@@ -41,7 +45,10 @@ export function normalizeDomainUrl(raw) {
     : `https://${trimmed}`;
 
   const parsed = new URL(withProtocol);
-  parsed.hash = '';
+  if (!HOSTNAME_PATTERN.test(parsed.hostname)) {
+    throw new Error('domainUrl must contain a valid domain name.');
+  }
+
   return parsed.origin;
 }
 

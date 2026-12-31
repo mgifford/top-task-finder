@@ -115,6 +115,26 @@ describe('normalizeDomainUrl', () => {
   it('trims surrounding whitespace before processing', () => {
     assert.equal(normalizeDomainUrl('  example.com  '), 'https://example.com');
   });
+
+  it('accepts subdomains, ports and international domain names', () => {
+    assert.equal(normalizeDomainUrl('www.my-site.gc.ca'), 'https://www.my-site.gc.ca');
+    assert.equal(normalizeDomainUrl('http://example.com:8080/a'), 'http://example.com:8080');
+    assert.equal(normalizeDomainUrl('bücher.example'), 'https://xn--bcher-kva.example');
+  });
+
+  it('rejects hostnames that contain shell syntax', () => {
+    for (const value of [
+      '$(id).example.com',
+      '%24%28id%29.example.com',
+      '`id`.example.com',
+      'a;id.example.com',
+      'a&id.example.com',
+      'a"b.example.com',
+      '${HOME}.example.com',
+    ]) {
+      assert.throws(() => normalizeDomainUrl(value), undefined, value);
+    }
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -212,6 +232,23 @@ describe('worker fetch handler', () => {
     assert.equal(response.status, 500);
     const body = await response.json();
     assert.ok(body.error);
+  });
+
+  it('does not dispatch the workflow for a hostname with shell syntax', async () => {
+    let dispatched = false;
+    globalThis.fetch = async () => {
+      dispatched = true;
+      return new Response(null, { status: 204 });
+    };
+
+    const request = new Request('https://worker.example.com/trigger-crawl', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ domainUrl: 'https://$(id).example.com', requestedCount: 100 }),
+    });
+    const response = await worker.fetch(request, minimalEnv);
+    assert.equal(response.status, 500);
+    assert.equal(dispatched, false);
   });
 
   it('returns 500 when the GitHub dispatch fails', async () => {
