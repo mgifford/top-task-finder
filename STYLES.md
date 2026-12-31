@@ -213,8 +213,8 @@ absolute brand values, not theme-swappable tokens.
 | `--color-bg` | `#ffffff` | Base page background |
 | `--color-bg-panel` | `#ffffff` | Card / panel backgrounds |
 | `--color-secondary-bg` | `#f0f0f0` | Section backgrounds, subtle areas |
-| `--color-text` | `#171717` | 4.5:1 contrast on `--color-bg` required |
-| `--color-text-secondary` | `#454545` | Supporting copy; 4.5:1 minimum |
+| `--color-text` | `#171717` | Aim for 7:1 on `--color-bg`; 4.5:1 required |
+| `--color-text-secondary` | `#454545` | Supporting copy; aim for 7:1, 4.5:1 required |
 | `--color-border` | `#d6d7d9` | Card and section separators |
 | `--color-border-input` | `#71767a` | Form input borders |
 | `--color-primary` | `#1a4480` | Button backgrounds, primary interactive |
@@ -235,9 +235,10 @@ using the same token names, so no component-level rules need to change.
 | `--color-bg` | `#1b1b1b` | Dark page background |
 | `--color-bg-panel` | `#2d2d2d` | Dark card / panel |
 | `--color-text` | `#e9e9e9` | High-contrast light text |
-| `--color-primary` | `#73b3e7` | Light blue for interactive elements |
+| `--color-text-secondary` | `#c6cace` | Supporting copy |
+| `--color-primary` | `#8ec5f0` | Lighter tint of `--ca-blue-light`, so links reach 7:1 on panels |
 | `--color-primary-text` | `#1b1b1b` | Dark text on light-blue buttons |
-| `--color-link` | `#73b3e7` | Light blue links |
+| `--color-link` | `#8ec5f0` | Light blue links |
 | `--color-heading` | `#e9e9e9` | Heading text color in dark mode |
 | `--color-success-border` | `#a3d9a5` | Notification success border in dark mode |
 
@@ -274,8 +275,8 @@ Write base CSS for the smallest screen first, then enhance with `min-width` quer
 | :--- | :--- | :--- |
 | `prefers-color-scheme` | Required | Dark/light token swap via CSS custom properties |
 | `prefers-reduced-motion` | Required | Remove or reduce transitions and animations |
-| `prefers-contrast` | Planned | Not yet implemented |
-| `forced-colors` | Planned | Not yet implemented |
+| `prefers-contrast: more` | Required | Stronger borders, secondary text, link cues and focus; dashed border for disabled controls |
+| `forced-colors` | Required | Restore status borders and the current-page marker with system colors |
 | `print` | Recommended | Hide navigation and decorative elements |
 
 ### 3.5 Component standards
@@ -318,7 +319,7 @@ auditors; our own outputs must meet or exceed the same standards we help others 
 - Write descriptive link text. "Learn more about top tasks" — not "click here."
 - Every image needs meaningful alt text. Decorative images use `alt=""`.
 - Use `aria-label` on landmark elements when the role is ambiguous.
-- Minimum color contrast: 4.5:1 for body text, 3:1 for large text and UI components.
+- Color contrast: aim for 7:1 for body text (WCAG AAA). The minimum is 4.5:1 for body text, and 3:1 for large text and UI components.
 - Do not convey information by color alone. Always pair color with a secondary indicator.
 - Ensure touch and click targets are at least 44 × 44 pixels for all interactive elements.
 - Use underlines only for links, not for decorative or non-link text.

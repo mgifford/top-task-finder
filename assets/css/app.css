@@ -23,7 +23,7 @@
   --color-info-bg: #e8f0fc;
   --color-info-text: #162e51;
   --color-success-bg: #ecf3ec;
-  --color-success-text: #1b5e20;
+  --color-success-text: #17551c;
   --color-warning-bg: #fef5e6;
   --color-warning-text: #7a4500;
   --color-error-bg: #fce8e7;
@@ -38,12 +38,12 @@
 
 [data-theme="dark"] {
   --color-text: #e9e9e9;
-  --color-text-secondary: #a9aeb1;
+  --color-text-secondary: #c6cace;
   --color-bg: #1b1b1b;
   --color-bg-panel: #2d2d2d;
   --color-border: #3d4551;
   --color-border-input: #71767a;
-  --color-primary: #73b3e7;
+  --color-primary: #8ec5f0;
   --color-primary-text: #1b1b1b;
   --color-secondary-bg: #2d2d2d;
   --color-secondary-text: #e9e9e9;
@@ -56,7 +56,7 @@
   --color-error-bg: #3d1110;
   --color-error-text: #f4a09d;
   --color-footer-bg: #2d2d2d;
-  --color-link: #73b3e7;
+  --color-link: #8ec5f0;
   --color-link-hover: #b3d4f5;
   --color-accent: #f4a09d;
   --color-heading: #e9e9e9;
@@ -141,6 +141,11 @@ textarea {
   font: inherit;
   background: var(--color-bg);
   color: var(--color-text);
+}
+
+::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
 }
 
 textarea {
@@ -645,5 +650,114 @@ textarea:focus-visible {
   to {
     opacity: 0;
     transform: translate(-50%, -20px);
+  }
+}
+
+/* User preference: more contrast.
+   Text already aims for WCAG AAA (7:1). This strengthens what is still subtle:
+   borders, secondary text, link cues, focus and disabled controls. */
+@media (prefers-contrast: more) {
+  :root {
+    --color-text: #000000;
+    --color-text-secondary: #171717;
+    --color-border: #454545;
+    --color-border-input: #171717;
+    --color-primary: #162e51;
+    --color-link: #162e51;
+    --color-link-hover: #000000;
+  }
+
+  [data-theme="dark"] {
+    --color-text: #ffffff;
+    --color-text-secondary: #e9e9e9;
+    --color-bg: #000000;
+    --color-bg-panel: #1b1b1b;
+    --color-border: #c6cace;
+    --color-border-input: #e9e9e9;
+    --color-primary: #b3d4f5;
+    --color-link: #b3d4f5;
+    --color-link-hover: #ffffff;
+  }
+
+  .panel,
+  .modal-content,
+  .ai-summary,
+  .theme-toggle,
+  button,
+  input[type="url"],
+  input[type="number"],
+  input[type="password"],
+  textarea {
+    border-width: 2px;
+  }
+
+  .status,
+  .disclaimer {
+    border: 2px solid currentColor;
+  }
+
+  .disclaimer {
+    border-left-width: 6px;
+  }
+
+  a,
+  .suite-nav__link,
+  .site-footer a,
+  .modal-body a {
+    text-decoration: underline;
+  }
+
+  .suite-nav__link[aria-current="page"] {
+    border-bottom-width: 5px;
+  }
+
+  /* These hover styles use the border color as a background, which is now strong. */
+  button.secondary:hover:not(:disabled),
+  .theme-toggle:hover {
+    background: var(--color-text);
+    border-color: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  /* Show "disabled" with a dashed border, not faded text. */
+  button:disabled {
+    opacity: 1;
+    border-style: dashed;
+  }
+
+  :focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  .theme-toggle:focus-visible,
+  .suite-nav__link:focus-visible,
+  .site-footer a:focus-visible,
+  .modal-close:focus-visible,
+  .disclaimer-link:focus-visible {
+    outline-width: 3px;
+  }
+}
+
+/* Forced colors (for example, Windows contrast themes).
+   The system replaces our palette, so restore meaning that relied on it. */
+@media (forced-colors: active) {
+  .status,
+  .disclaimer {
+    border: 1px solid CanvasText;
+  }
+
+  /* Transparent borders become visible here, so every link would look current. */
+  .suite-nav__link {
+    border-bottom-color: Canvas;
+  }
+
+  .suite-nav__link[aria-current="page"] {
+    border-bottom-color: Highlight;
+  }
+
+  button:disabled {
+    opacity: 1;
+    border-color: GrayText;
+    color: GrayText;
   }
 }
