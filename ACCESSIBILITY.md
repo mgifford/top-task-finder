@@ -23,7 +23,7 @@ The Top Task Finder is designed with accessibility as a core principle. The appl
 
 ## WCAG Compliance
 
-This application aims to meet **WCAG 2.1 Level AA** standards. Key compliance areas include:
+This application aims to meet **WCAG 2.2 Level AA** standards. Text contrast aims higher, for **Level AAA (7:1)**, wherever practical. Key compliance areas include:
 
 - **Perceivable**: Content is presented in ways that all users can perceive
 - **Operable**: UI components and navigation are operable by all users
@@ -36,7 +36,7 @@ This application aims to meet **WCAG 2.1 Level AA** standards. Key compliance ar
 
 All text and interactive elements meet WCAG AA contrast requirements:
 
-- **Normal text**: Minimum 4.5:1 contrast ratio
+- **Normal text**: Minimum 4.5:1 contrast ratio; the goal is 7:1 (AAA)
 - **Large text** (18pt+): Minimum 3:1 contrast ratio
 - **UI components**: Minimum 3:1 contrast ratio for borders and interactive states
 
@@ -49,20 +49,27 @@ Colors use the CivicActions brand palette. See [STYLES.md § 3.1](./STYLES.md#31
 - **Primary button**: `#ffffff` on `#1a4480` (8.6:1)
 - **Links**: `#1a4480` on `#ffffff` (8.6:1)
 - **Info status**: `#162e51` on `#e8f0fc` (9.8:1)
-- **Success status**: `#1b5e20` on `#ecf3ec` (8.0:1)
+- **Success status**: `#17551c` on `#ecf3ec` (7.9:1)
 - **Error status**: `#8b0a03` on `#fce8e7` (7.5:1)
 
 ### Dark Theme Colors
 
 - **Primary text**: `#e9e9e9` on `#1b1b1b` (14.5:1)
-- **Secondary text**: `#a9aeb1` on `#1b1b1b` (7.2:1)
-- **Primary button**: `#1b1b1b` on `#73b3e7` (7.5:1)
-- **Links**: `#73b3e7` on `#1b1b1b` (7.5:1)
+- **Secondary text**: `#c6cace` on `#2d2d2d` panels (8.4:1)
+- **Primary button**: `#1b1b1b` on `#8ec5f0` (9.4:1)
+- **Links**: `#8ec5f0` on `#2d2d2d` panels (7.5:1)
 - **Info status**: `#b3d4f5` on `#162e51` (8.1:1)
 - **Success status**: `#a3d9a5` on `#1b3a1f` (7.0:1)
 - **Error status**: `#f4a09d` on `#3d1110` (8.2:1)
 
-All color combinations exceed WCAG AA requirements for their respective text sizes.
+`tests/contrast.test.mjs` checks these token pairs on every pull request. It fails below 4.5:1 and reports anything below 7:1.
+
+### More contrast and forced colors
+
+- **`prefers-contrast: more`**: strengthens borders, secondary text and focus outlines, underlines links, and marks disabled controls with a dashed border instead of fading them. It works with both themes.
+- **`forced-colors: active`** (such as Windows contrast themes): the system palette applies. Borders are restored around status messages, and only the current page is marked in the navigation.
+
+These were checked in Chromium emulation only. They still need checking with real operating system settings.
 
 ## Light/Dark Mode
 
@@ -318,8 +325,8 @@ Verify:
 **Before merging:** the [`site-check.yml`](.github/workflows/site-check.yml) workflow builds
 the site on every pull request and runs the [shared site check](https://github.com/mgifford/tune-my-repos/tree/main/.github/actions/site-check)
 from `tune-my-repos` on the home page, in light and dark mode. It fails on axe failures for
-WCAG 2.2 A and AA rules, JavaScript errors, missing files and broken internal links that the
-live site does not already have.
+WCAG 2.2 A and AA rules and axe best practices, JavaScript errors, missing files and broken
+internal links that the live site does not already have.
 
 It runs axe only, on each page as it first loads. It does not test keyboard use, focus,
 screen readers, forced colours or content that appears after an action, so those still
@@ -386,8 +393,7 @@ Conduct testing with users who:
    - Disable transitions and animations when requested
 
 3. **High contrast mode**:
-   - Add support for Windows High Contrast Mode
-   - Use system colors when appropriate
+   - Test with real Windows contrast themes and macOS Increase Contrast
 
 4. **Focus management**:
    - Add skip links if navigation grows
@@ -405,7 +411,7 @@ Conduct testing with users who:
 
 ### Standards and Guidelines
 
-- [WCAG 2.1 Guidelines](https://www.w3.org/WAI/WCAG21/quickref/)
+- [WCAG 2.2 Quick Reference](https://www.w3.org/WAI/WCAG22/quickref/)
 - [ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/)
 - [Section 508 Standards](https://www.section508.gov/)
 
@@ -428,7 +434,7 @@ Conduct testing with users who:
 When contributing to this project, please:
 
 1. Test changes with keyboard navigation
-2. Verify color contrast ratios meet WCAG AA
+2. Verify color contrast ratios meet WCAG AA, and aim for AAA
 3. Test with at least one screen reader
 4. Run automated accessibility tests
 5. Update this document with new accessibility features or changes

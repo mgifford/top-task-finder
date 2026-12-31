@@ -44,3 +44,6 @@ jobs:
           site-dir: ./_site
           pages: |
             /
+          # WCAG 2.2 A and AA, plus axe-core best practices. Only problems the
+          # live site does not already have fail the check.
+          axe-tags: wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa,best-practice
