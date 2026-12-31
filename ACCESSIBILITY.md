@@ -324,9 +324,11 @@ Verify:
 
 **Before merging:** the [`site-check.yml`](.github/workflows/site-check.yml) workflow builds
 the site on every pull request and runs the [shared site check](https://github.com/mgifford/tune-my-repos/tree/main/.github/actions/site-check)
-from `tune-my-repos` on the home page, in light and dark mode. It fails on axe failures for
+from `tune-my-repos` on the home page, in light and dark mode, with and without
+`prefers-contrast: more`. It fails on axe failures for
 WCAG 2.2 A and AA rules and axe best practices, JavaScript errors, missing files and broken
-internal links that the live site does not already have.
+internal links that the live site does not already have. Text below AAA contrast is listed
+for review.
 
 It runs axe only, on each page as it first loads. It does not test keyboard use, focus,
 screen readers, forced colours or content that appears after an action, so those still
