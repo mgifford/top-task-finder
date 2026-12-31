@@ -1,0 +1,96 @@
+{
+  "requestId": "cache-1798730214439-48318",
+  "selectedUrls": [
+    "https://mgs.md.gov/",
+    "https://mgs.md.gov/publications/report_pages/ADMIN_20-02-01.html",
+    "https://mgs.md.gov/publications/report_pages/OFR_20-02-01.html",
+    "https://mgs.md.gov/publications/report_pages/OFR_21-02-01.html",
+    "https://mgs.md.gov/publications/report_pages/OFR_26-02-01.html",
+    "https://mgs.md.gov/publications/report_pages/RI_82.html",
+    "https://mgs.md.gov/publications/report_pages/RI_83.html",
+    "https://mgs.md.gov/publications/report_pages/RI_85.html",
+    "https://mgs.md.gov/publications/report_pages/RI_86.html",
+    "https://mgs.md.gov/publications/report_pages/RI_87.html",
+    "https://mgs.md.gov/publications/report_pages/RI_88.html",
+    "https://mgs.md.gov/about/about_mgs_website.html",
+    "https://mgs.md.gov/about/contact.html",
+    "https://mgs.md.gov/about/index.html",
+    "https://mgs.md.gov/educational_resources.html",
+    "https://mgs.md.gov/index.html",
+    "https://mgs.md.gov/site_map.html",
+    "https://mgs.md.gov/coastal_geology/coastal_geology.html",
+    "https://mgs.md.gov/coastal_geology/index.html",
+    "https://mgs.md.gov/geology/index.html",
+    "https://mgs.md.gov/groundwater/gw-status.html",
+    "https://mgs.md.gov/groundwater/hydrogeology_program.html",
+    "https://mgs.md.gov/groundwater/index.html",
+    "https://mgs.md.gov/news/earthquakes_feedback.html",
+    "https://mgs.md.gov/news/index.html",
+    "https://mgs.md.gov/seismic/index.html",
+    "https://mgs.md.gov/geology/minerals_energy_resources/marcellus.html",
+    "https://mgs.md.gov/publications/report_pages/RI_89.html",
+    "https://mgs.md.gov/publications/index.html",
+    "https://mgs.md.gov/publications/interactive_maps.html"
+  ],
+  "requestedCount": 100,
+  "returnedCount": 30,
+  "randomShareCount": 0,
+  "shortfallCount": 70,
+  "priorityCoverage": {
+    "homepage": true,
+    "search": false,
+    "accessibility": false,
+    "topTask": true,
+    "contact": false,
+    "about": true,
+    "help": false,
+    "resources": false
+  },
+  "languageDistribution": {
+    "primary": 30,
+    "additional": 0
+  },
+  "totalDiscoveredPages": 30,
+  "discoverySummary": {
+    "requestId": "cache-1798730214439-48318",
+    "sourcesAttempted": [
+      "sitemap",
+      "homepage-fallback",
+      "crawl"
+    ],
+    "fallbackUsed": true,
+    "fallbackTriggerReasons": [
+      "shortfall-or-priority-gap"
+    ],
+    "cacheHit": false,
+    "cacheCleared": false,
+    "warnings": [
+      "No sitemap found at common locations or robots.txt",
+      "Crawling found no additional URLs after checking 1 pages"
+    ],
+    "sourceCounts": {
+      "raw": {
+        "sitemap": 0,
+        "homepage-fallback": 55,
+        "crawl": 0
+      },
+      "accepted": {
+        "critical-pages": 1,
+        "homepage-fallback": 29
+      }
+    },
+    "priorityCoverage": {
+      "homepage": true,
+      "search": false,
+      "accessibility": false,
+      "topTask": true,
+      "contact": false,
+      "about": true,
+      "help": false,
+      "resources": false
+    },
+    "scoreDiagnostics": {}
+  },
+  "generatedAt": "2026-12-31T15:16:54.785Z",
+  "generatedBy": "github-action-cache"
+}
