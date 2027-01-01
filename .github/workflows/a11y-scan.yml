@@ -35,7 +35,7 @@ jobs:
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     steps:
       - name: Scan GitHub Pages for accessibility issues
-        uses: github/accessibility-scanner@7866232dda98e447fed8ec0d7798b322d888fd27 # v2.12.0
+        uses: github/accessibility-scanner@c942aed645edd8ab9bae5eed8615d3d8353c9dbe # v3.5.2
         with:
           # Newline-delimited list of URLs to scan
           urls: |
