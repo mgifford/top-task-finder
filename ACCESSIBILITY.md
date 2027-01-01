@@ -81,7 +81,7 @@ The application includes an accessible light/dark mode toggle with the following
 #### User Preference Respect
 
 - Automatically detects and respects the user's `prefers-color-scheme` system setting
-- Persists user's manual theme selection in `localStorage`
+- Persists the theme in `localStorage` only after the visitor uses the toggle
 - Updates automatically if system preference changes (when no manual selection is saved)
 
 #### Toggle Button
