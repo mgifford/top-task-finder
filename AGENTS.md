@@ -127,7 +127,7 @@ See [`ACCESSIBILITY.md`](ACCESSIBILITY.md) for the full reference, including kno
 |---|---|---|
 | `jekyll-pages.yml` | Push to `main`, manual | Build and deploy Jekyll site to GitHub Pages |
 | `tests.yml` | Pull requests and pushes to `main`, except Markdown-only changes; manual | Run `npm test` |
-| `site-check.yml` | Pull requests and pushes to `main`; manual | Build the site and check the home page with axe in light and dark mode, with and without more contrast |
+| `site-check.yml` | Pull requests and pushes to `main`; manual | Build the site and check the home page with axe in light and dark mode, with the default, more and less contrast |
 | `a11y-scan.yml` | After each successful Pages deployment; monthly cron; manual | Scan the live site and file accessibility issues |
 | `cache-refresh.yml` | Manual, or requested by the Cloudflare Worker | Build URL-cache JSON for a submitted domain, or for the configured domains |
 | `cache-cleanup.yml` | Weekly cron (Fridays) | Delete cache files older than 7 days |
