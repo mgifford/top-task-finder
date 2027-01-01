@@ -2,30 +2,40 @@
 (function() {
   'use strict';
 
-  const STORAGE_KEY = 'theme-preference';
+  // Holds a theme only after the visitor uses the toggle. Without it, the page
+  // follows the system setting.
+  const STORAGE_KEY = 'theme-choice';
+  // Earlier versions saved the theme on every visit, chosen or not.
+  const OLD_STORAGE_KEY = 'theme-preference';
   const THEME_LIGHT = 'light';
   const THEME_DARK = 'dark';
 
-  // Get user's theme preference
+  function getSystemTheme() {
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? THEME_DARK
+      : THEME_LIGHT;
+  }
+
+  // Keep an old saved theme only if it differs from the system setting, because
+  // then the visitor may have chosen it.
+  function migrateOldPreference() {
+    const old = localStorage.getItem(OLD_STORAGE_KEY);
+    if (!old) return;
+    if (old !== getSystemTheme() && !localStorage.getItem(STORAGE_KEY)) {
+      localStorage.setItem(STORAGE_KEY, old);
+    }
+    localStorage.removeItem(OLD_STORAGE_KEY);
+  }
+
+  // The visitor's own choice comes first, then the system setting
   function getThemePreference() {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      return stored;
-    }
-    
-    // Respect prefers-color-scheme
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return THEME_DARK;
-    }
-    
-    return THEME_LIGHT;
+    return localStorage.getItem(STORAGE_KEY) || getSystemTheme();
   }
 
   // Apply theme to document
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem(STORAGE_KEY, theme);
-    
+
     // Update button aria-label for screen readers
     const button = document.getElementById('theme-toggle');
     if (button) {
@@ -38,10 +48,12 @@
   function toggleTheme() {
     const currentTheme = document.documentElement.getAttribute('data-theme');
     const newTheme = currentTheme === THEME_LIGHT ? THEME_DARK : THEME_LIGHT;
+    localStorage.setItem(STORAGE_KEY, newTheme);
     applyTheme(newTheme);
   }
 
   // Initialize theme on page load
+  migrateOldPreference();
   const initialTheme = getThemePreference();
   applyTheme(initialTheme);
 

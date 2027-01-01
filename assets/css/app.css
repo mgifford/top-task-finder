@@ -23,7 +23,7 @@
   --color-info-bg: #e8f0fc;
   --color-info-text: #162e51;
   --color-success-bg: #ecf3ec;
-  --color-success-text: #17551c;
+  --color-success-text: #1b5e20;
   --color-warning-bg: #fef5e6;
   --color-warning-text: #7a4500;
   --color-error-bg: #fce8e7;
@@ -38,12 +38,12 @@
 
 [data-theme="dark"] {
   --color-text: #e9e9e9;
-  --color-text-secondary: #c6cace;
+  --color-text-secondary: #a9aeb1;
   --color-bg: #1b1b1b;
   --color-bg-panel: #2d2d2d;
   --color-border: #3d4551;
   --color-border-input: #71767a;
-  --color-primary: #8ec5f0;
+  --color-primary: #73b3e7;
   --color-primary-text: #1b1b1b;
   --color-secondary-bg: #2d2d2d;
   --color-secondary-text: #e9e9e9;
@@ -56,7 +56,7 @@
   --color-error-bg: #3d1110;
   --color-error-text: #f4a09d;
   --color-footer-bg: #2d2d2d;
-  --color-link: #8ec5f0;
+  --color-link: #73b3e7;
   --color-link-hover: #b3d4f5;
   --color-accent: #f4a09d;
   --color-heading: #e9e9e9;
@@ -653,9 +653,47 @@ textarea:focus-visible {
   }
 }
 
+/* User preference: less contrast.
+   Softer paper and ink, and no pure black or white. Text still meets WCAG AA. */
+@media (prefers-contrast: less) {
+  :root {
+    --color-text: #3b3a38;
+    --color-text-secondary: #5a5854;
+    --color-bg: #f8f4ea;
+    --color-bg-panel: #fbf8f1;
+    --color-border: #ddd6c8;
+    --color-border-input: #7d7a74;
+    --color-primary: #2f5a96;
+    --color-primary-text: #fbf8f1;
+    --color-secondary-bg: #efe9dc;
+    --color-secondary-text: #3b3a38;
+    --color-footer-bg: #efe9dc;
+    --color-link: #2f5a96;
+    --color-link-hover: #1a4480;
+    --color-heading: #2c4870;
+  }
+
+  [data-theme="dark"] {
+    --color-text: #cfd2d5;
+    --color-text-secondary: #b0b5ba;
+    --color-bg: #24272b;
+    --color-bg-panel: #2e3237;
+    --color-border: #434950;
+    --color-border-input: #868c92;
+    --color-primary: #7fb0dc;
+    --color-primary-text: #24272b;
+    --color-secondary-bg: #2e3237;
+    --color-secondary-text: #cfd2d5;
+    --color-footer-bg: #2e3237;
+    --color-link: #7fb0dc;
+    --color-link-hover: #a9c9e6;
+    --color-heading: #cfd2d5;
+  }
+}
+
 /* User preference: more contrast.
-   Text already aims for WCAG AAA (7:1). This strengthens what is still subtle:
-   borders, secondary text, link cues, focus and disabled controls. */
+   Text reaches WCAG AAA (7:1) here only; the default palette meets AA. This also
+   strengthens borders, link cues, focus and disabled controls. */
 @media (prefers-contrast: more) {
   :root {
     --color-text: #000000;
@@ -665,6 +703,7 @@ textarea:focus-visible {
     --color-primary: #162e51;
     --color-link: #162e51;
     --color-link-hover: #000000;
+    --color-success-text: #17551c;
   }
 
   [data-theme="dark"] {
@@ -677,6 +716,7 @@ textarea:focus-visible {
     --color-primary: #b3d4f5;
     --color-link: #b3d4f5;
     --color-link-hover: #ffffff;
+    --color-success-text: #b9e6bb;
   }
 
   .panel,

@@ -2,8 +2,8 @@
  * Color contrast of the design tokens in assets/css/app.css.
  *
  * Text must reach WCAG 2.2 AA (4.5:1) in the light and dark themes, with and
- * without `prefers-contrast: more`. It aims for AAA (7:1): anything lower is
- * reported as a diagnostic and does not fail.
+ * without a contrast preference. `prefers-contrast: more` must reach AAA (7:1).
+ * `prefers-contrast: less` must be softer than the default, and still reach AA.
  *
  * This checks token values only. It does not replace checking the rendered page.
  */
@@ -37,7 +37,10 @@ function contrast(a, b) {
 
 const moreStart = css.indexOf('@media (prefers-contrast: more)');
 assert.notEqual(moreStart, -1, 'prefers-contrast: more block not found');
-const base = css.slice(0, moreStart);
+const lessStart = css.indexOf('@media (prefers-contrast: less)');
+assert.ok(lessStart !== -1 && lessStart < moreStart, 'prefers-contrast: less block not found before more');
+const base = css.slice(0, lessStart);
+const less = css.slice(lessStart, moreStart);
 const more = css.slice(moreStart);
 
 const light = tokens(base, ':root');
@@ -45,6 +48,8 @@ const dark = { ...light, ...tokens(base, '[data-theme="dark"]') };
 const themes = {
   light,
   dark,
+  'light, less contrast': { ...light, ...tokens(less, ':root') },
+  'dark, less contrast': { ...dark, ...tokens(less, ':root'), ...tokens(less, '[data-theme="dark"]') },
   'light, more contrast': { ...light, ...tokens(more, ':root') },
   'dark, more contrast': { ...dark, ...tokens(more, ':root'), ...tokens(more, '[data-theme="dark"]') },
 };
@@ -64,13 +69,13 @@ const TEXT_PAIRS = [
 ];
 
 for (const [theme, values] of Object.entries(themes)) {
-  test(`text tokens reach 4.5:1 and aim for 7:1 (${theme})`, (t) => {
+  const minimum = theme.endsWith('more contrast') ? 7 : 4.5;
+  test(`text tokens reach ${minimum}:1 (${theme})`, () => {
     for (const [fg, bg] of TEXT_PAIRS) {
       const name = `${theme}: ${fg} on ${bg}`;
       assert.ok(values[fg] && values[bg], `${name}: token missing`);
       const ratio = contrast(values[fg], values[bg]);
-      assert.ok(ratio >= 4.5, `${name} is ${ratio.toFixed(2)}:1, needs 4.5:1`);
-      if (ratio < 7) t.diagnostic(`${name} is ${ratio.toFixed(2)}:1, below the 7:1 goal`);
+      assert.ok(ratio >= minimum, `${name} is ${ratio.toFixed(2)}:1, needs ${minimum}:1`);
     }
   });
 
@@ -79,5 +84,12 @@ for (const [theme, values] of Object.entries(themes)) {
       const ratio = contrast(values[fg], values[bg]);
       assert.ok(ratio >= 3, `${theme}: ${fg} on ${bg} is ${ratio.toFixed(2)}:1, needs 3:1`);
     }
+  });
+}
+
+for (const scheme of ['light', 'dark']) {
+  test(`less contrast is softer than the default (${scheme})`, () => {
+    const ratio = ({ text, bg }) => contrast(text, bg);
+    assert.ok(ratio(themes[`${scheme}, less contrast`]) < ratio(themes[scheme]));
   });
 }
