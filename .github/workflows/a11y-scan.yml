@@ -12,10 +12,19 @@ on:
   # Allow manual triggering from the Actions tab
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+# The scan keeps its results in the repository, so runs take turns.
+concurrency:
+  group: a11y-scan
+  cancel-in-progress: false
+
 jobs:
   scan:
     name: axe-core scan (github/accessibility-scanner)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     # GITHUB_TOKEN permissions required by github/accessibility-scanner.
     # If a fine-grained PAT is stored as GH_TOKEN, it will be used instead via the token fallback below.
     permissions:
