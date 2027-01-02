@@ -87,7 +87,7 @@ Criteria are grouped by category. Where relevant, a **How to test** note describ
 
 ## 4. Accessibility
 
-### 4.1 WCAG 2.1 Level AA compliance
+### 4.1 WCAG 2.2 Level AA
 
 - [ ] The live page at <https://mgifford.github.io/top-task-finder/> reports **zero critical or serious violations** when scanned with axe DevTools or the Lighthouse Accessibility audit (target: 100).
 - [ ] The automated CI accessibility scan (`.github/workflows/a11y-scan.yml`) passes with no new issues filed against the current build.

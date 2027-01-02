@@ -328,7 +328,7 @@ auditors; our own outputs must meet or exceed the same standards we help others 
   directly to the main content.
 
 See [ACCESSIBILITY.md](./ACCESSIBILITY.md) for the full accessibility commitment and
-conformance target (WCAG 2.1 AA).
+conformance target (WCAG 2.2 AA).
 
 ---
 
