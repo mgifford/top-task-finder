@@ -107,8 +107,8 @@ wrangler deploy
 
 Key obligations for AI agents making changes:
 
-1. **WCAG 2.1 Level AA compliance** — all new UI must meet Perceivable, Operable, Understandable, and Robust criteria.
-2. **Color contrast** — normal text ≥ 4.5:1, large text ≥ 3:1, UI components ≥ 3:1. Verify in both light and dark themes. Approved palette values are listed in [`ACCESSIBILITY.md § Color and Contrast`](ACCESSIBILITY.md#color-and-contrast).
+1. **WCAG 2.2 Level AA** — all new UI must meet Perceivable, Operable, Understandable, and Robust criteria.
+2. **Color contrast** — normal text ≥ 4.5:1, large text ≥ 3:1, UI components ≥ 3:1. With `prefers-contrast: more`, normal text ≥ 7:1 and large text ≥ 4.5:1. With `prefers-contrast: less`, use softer colors but keep the default ratios. Verify light and dark themes in all three. Approved palette values are listed in [`ACCESSIBILITY.md § Color and Contrast`](ACCESSIBILITY.md#color-and-contrast).
 3. **Keyboard accessibility** — every interactive element must be reachable and operable via keyboard alone. Do not break the established focus order documented in [`ACCESSIBILITY.md § Keyboard Navigation`](ACCESSIBILITY.md#keyboard-navigation).
 4. **ARIA and semantic HTML** — use the existing ARIA patterns (`aria-live="polite"`, `role="status"`, `aria-labelledby`, etc.) described in [`ACCESSIBILITY.md § Screen Reader Support`](ACCESSIBILITY.md#screen-reader-support). Do not introduce `<div>` or `<span>` substitutes for semantic elements.
 5. **Focus indicators** — all focusable elements must have a 2 px solid outline with 2 px offset, visible in both themes. Use `:focus-visible`.

@@ -16,8 +16,8 @@
 
 **Read [`ACCESSIBILITY.md`](../ACCESSIBILITY.md) before touching any HTML, CSS, or JavaScript.** Accessibility is a first-class requirement. Key obligations:
 
-- WCAG 2.1 Level AA compliance in all new UI
-- Color contrast: normal text ≥ 4.5:1, large text ≥ 3:1, UI components ≥ 3:1 — verified in both light and dark themes
+- WCAG 2.2 Level AA in all new UI
+- Color contrast: normal text ≥ 4.5:1, large text ≥ 3:1, UI components ≥ 3:1. With `prefers-contrast: more`, normal text ≥ 7:1 and large text ≥ 4.5:1; with `less`, keep the default ratios. Verify light and dark themes in all three
 - Every interactive element must be keyboard-accessible; do not break the documented focus order
 - Use existing ARIA patterns (`aria-live="polite"`, `role="status"`, `aria-labelledby`) — do not replace semantic HTML with `<div>`/`<span>`
 - All focusable elements must have a visible 2 px solid outline with 2 px offset (`:focus-visible`)
